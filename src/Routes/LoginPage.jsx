@@ -20,15 +20,19 @@ import { ThreeDotLoading } from "../Components/react-loading-indicators/Indicato
 import handleErrMsg from '../Utils/error-handler';
 import { useAuthUser } from "../app-context/user-context";
 import cryptoHelper from "../Utils/crypto-helper";
+import ForgotPassword from "../Components/DialogBoxes/ForgotPassword";
+import useUserController from "../api-controllers/user-controller-hook";
 
 const LoginPage = () => {
     const navigate = useNavigate();
 
     const { clientLogin } = useAuth();
+    const { resetPassword } = useUserController();
     const { authUser } = useAuthUser();
     const user = authUser();
 
     const [showPassword, setShowPassword] = useState(false);
+	const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
 
 	const [isLoggingIn, setIsLoggingIn] = useState(false);
 
@@ -58,6 +62,10 @@ const LoginPage = () => {
         }
     }, []);
 
+	const handleCloseModal = () => {
+		setShowForgotPasswordModal(false);
+	};
+
     const onSubmit = async (data) => {
         try {
             setIsLoggingIn(true);
@@ -71,6 +79,17 @@ const LoginPage = () => {
             toast.error(handleErrMsg(ex).msg);
         }
     };
+
+    const pwReset = async (data) => {
+        try {
+            await resetPassword(data);
+            setShowForgotPasswordModal(false);
+            toast.info("Password reset successful. Please check your email");
+        } catch (error) {
+            toast.error(handleErrMsg(error).msg);
+            throw error;
+        }
+    }
 
     return (
         <section  className="position-relative min-vh-100 d-flex align-items-center justify-content-center" >
@@ -143,15 +162,15 @@ const LoginPage = () => {
 								        <ErrorMessage source={errors.pw} />
                                     </div>
 
-                                    <div className="d-flex justify-content-between align-items-center mb-4">
-                                        <a className="text-primary text-decoration-none small" >
+                                    <div className="mb-4">
+                                        <a className="text-primary small" onClick={() => setShowForgotPasswordModal(true)}>
                                             Forgot Password?
                                         </a>
                                     </div>
 
                                     <Button type="submit" className="btn custom-btn w-100 mb-3" onClick={handleSubmit(onSubmit)} disabled={isLoggingIn}>
                                         { isLoggingIn && <ThreeDotLoading color="#fbfafaff" size="medium" textColor="#f78419" /> }
-                                        {!isLoggingIn && `Sign In` }
+                                        { !isLoggingIn && `Sign In` }
                                     </Button>
 
                                     <div className="text-center">
@@ -168,6 +187,7 @@ const LoginPage = () => {
                     </div>
                 </motion.div>
             </div>
+            <ForgotPassword show={showForgotPasswordModal} handleClose={handleCloseModal} resetPassword={pwReset} />
         </section>
     );
 };

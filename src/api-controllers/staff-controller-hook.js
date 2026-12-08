@@ -8,6 +8,10 @@ const useStaffController = () => {
         return await xhrAxios.post('/staff/register', data, {signal});
     }
     
+    const resetPassword = async (data) => {
+        return await xhrAxios.post(`/staff/pw/reset`, data);
+    }
+    
     const updatePassword = async (signal, data) => {
         return await xhrAxios.put(`/staff/profile/pw/update`, data, {signal});
     }
@@ -63,6 +67,7 @@ const useStaffController = () => {
 
     return {
         register,
+        resetPassword,
         updatePassword,
         markEmailForUpdate,
         dashboard,

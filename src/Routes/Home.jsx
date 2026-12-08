@@ -204,32 +204,6 @@ const Home = () => {
                                     <div className="container position-relative h-100">
                                         <div className="carousel-caption d-flex flex-column justify-content-center">
                                             <span className="small-title fw-bold fs-5 text-warning">
-                                                Golf Reimagined with{" "}
-                                                <span className="word-span text-warning">RockMadeGolf</span>
-                                            </span>
-                                            <h1 className="display-5 fw-bold">
-                                                Play. Compete. Connect.
-                                            </h1>
-                                            <p className="fs-5 col-md-8 d-none d-sm-block">
-                                                Experience golf like never before with games,
-                                                tournaments, and challenges. Explore.
-                                            </p>
-                                            <div className="d-flex align-items-center mt-4">
-                                                <a className="custom-btn btn" href="#section_2">
-                                                  Join a Tournament <BiArrowToRight />
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="carousel-image-wrap">
-                                        <img src={IMAGES.image4} className="img-fluid carousel-image" alt="Golf hero" />
-                                    </div>
-                                </div>
-
-                                <div className="carousel-item">
-                                    <div className="container position-relative h-100">
-                                        <div className="carousel-caption d-flex flex-column justify-content-center">
-                                            <span className="small-title fw-bold fs-5 text-warning">
                                                 Challenge <span className="word-span text-warning">Yourself</span>
                                             </span>
                                             <h1 className="display-5 fw-bold">
@@ -270,6 +244,32 @@ const Home = () => {
                                     </div>
                                     <div className="carousel-image-wrap">
                                         <img src={IMAGES.image1} className="img-fluid carousel-image" alt="Leaderboard" />
+                                    </div>
+                                </div>
+                                
+                                <div className="carousel-item">
+                                    <div className="container position-relative h-100">
+                                        <div className="carousel-caption d-flex flex-column justify-content-center">
+                                            <span className="small-title fw-bold fs-5 text-warning">
+                                                Golf Reimagined with{" "}
+                                                <span className="word-span text-warning">RockMadeGolf</span>
+                                            </span>
+                                            <h1 className="display-5 fw-bold">
+                                                Play. Compete. Connect.
+                                            </h1>
+                                            <p className="fs-5 col-md-8 d-none d-sm-block">
+                                                Experience golf like never before with games,
+                                                tournaments, and challenges. Explore.
+                                            </p>
+                                            <div className="d-flex align-items-center mt-4">
+                                                <a className="custom-btn btn" href="#section_2">
+                                                  Join a Tournament <BiArrowToRight />
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="carousel-image-wrap">
+                                        <img src={IMAGES.image4} className="img-fluid carousel-image" alt="Golf hero" />
                                     </div>
                                 </div>
                             </div>

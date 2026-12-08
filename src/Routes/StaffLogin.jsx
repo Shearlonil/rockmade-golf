@@ -20,15 +20,19 @@ import ErrorMessage from '../Components/ErrorMessage';
 import { ThreeDotLoading } from "../Components/react-loading-indicators/Indicator";
 import handleErrMsg from '../Utils/error-handler';
 import cryptoHelper from "../Utils/crypto-helper";
+import ForgotPassword from "../Components/DialogBoxes/ForgotPassword";
+import useStaffController from "../api-controllers/staff-controller-hook";
 
 const StaffLogin = () => {
     const navigate = useNavigate();
 
     const { staffLogin } = useAuth();
+    const { resetPassword } = useStaffController();
     const { authUser } = useAuthUser();
     const user = authUser();
 
     const [showPassword, setShowPassword] = useState(false);
+	const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
 
 	const [isLoggingIn, setIsLoggingIn] = useState(false);
 
@@ -58,6 +62,10 @@ const StaffLogin = () => {
         }
     }, []);
 
+	const handleCloseModal = () => {
+		setShowForgotPasswordModal(false);
+	};
+
     const onSubmit = async (data) => {
         try {
             setIsLoggingIn(true);
@@ -71,6 +79,17 @@ const StaffLogin = () => {
             toast.error(handleErrMsg(ex).msg);
         }
     };
+
+    const pwReset = async (data) => {
+        try {
+            await resetPassword(data);
+            setShowForgotPasswordModal(false);
+            toast.info("Password reset successful. Please check your email");
+        } catch (error) {
+            toast.error(handleErrMsg(error).msg);
+            throw error;
+        }
+    }
 
     return (
         <section  className="position-relative min-vh-100 d-flex align-items-center justify-content-center" style={{ paddingTop: "80px" }} >
@@ -144,7 +163,7 @@ const StaffLogin = () => {
                                     </div>
 
                                     <div className="d-flex justify-content-between align-items-center mb-4">
-                                        <a className="text-primary text-decoration-none small" >
+                                        <a className="text-primary small" onClick={() => setShowForgotPasswordModal(true)} >
                                             Forgot Password?
                                         </a>
                                     </div>
@@ -168,6 +187,7 @@ const StaffLogin = () => {
                     </div>
                 </motion.div>
             </div>
+            <ForgotPassword show={showForgotPasswordModal} handleClose={handleCloseModal} resetPassword={pwReset} />
         </section>
     );
 };

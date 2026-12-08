@@ -18,7 +18,7 @@ export const AuthProvider = ({ children }) => {
     const accessToken = getJwtToken();
     const navigate = useNavigate();
 
-    // call this function when you want to authenticate the user
+    // call this function when you want to authenticate client
     const clientLogin = async (loginDetails) => {
         const response = await xhrAxios.post('/auth/client', loginDetails);
         //  remove the token prefix from the token for jwtDecode to decode the token
@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }) => {
         setAxiosToken(jwt);
     };
 
-    // call this function when you want to authenticate the user
+    // call this function when you want to authenticate staff
     const staffLogin = async (loginDetails) => {
         const response = await xhrAxios.post('/auth/staff', loginDetails);
         //  remove the token prefix from the token for jwtDecode to decode the token
@@ -54,7 +54,7 @@ export const AuthProvider = ({ children }) => {
         setAxiosToken(jwt);
     }
 
-    // call this function when staff want to update personal info
+    // call this function when staff want to update staff personal info
     const updateStaffPersonalInfo = async (signal, data) => {
         const response = await xhrAxios.put(`/staff/profile/info/update`, data, {signal});
         //  remove the token prefix from the token for jwtDecode to decode the token
@@ -99,6 +99,11 @@ export const AuthProvider = ({ children }) => {
             This is a make shift to circumvent the bug
         */
         setAxiosToken(jwt);
+    }
+
+    const passwordResetOTP = async (signal, data) => {
+        const response = await xhrAxios.post(`/auth/pw/reset/otp`, data, {signal});
+        return response.data;
     }
     
     const updateProfileImg = async (signal, data) => {
@@ -162,6 +167,7 @@ export const AuthProvider = ({ children }) => {
             updateHCP,
             updateEmail,
             updateStaffEmail,
+            passwordResetOTP,
             updateProfileImg,
             verifySubTransaction,
             logout,

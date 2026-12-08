@@ -6,7 +6,7 @@ const PageNotFound = () => {
 	const { logo } = IMAGES;
 
     return (
-        <div className="mt-auto mb-auto">
+        <div className="mt-3 mb-2">
             <div className="align-self-center justify-self-center">
                 <div className="container mx-auto">
                     <main className="form-signin m-auto" style={{ minWidth: "320px" }}>

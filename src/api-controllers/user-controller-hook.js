@@ -23,6 +23,10 @@ const useUserController = () => {
         await xhrAxios.post(`/users/onboarding`, formData, {signal})
     }
     
+    const resetPassword = async (data) => {
+        return await xhrAxios.post(`/users/pw/reset`, data);
+    }
+    
     const updateHomeClub = async (signal, data) => {
         return await xhrAxios.put(`/users/profile/hc/update`, data, {signal});
     }
@@ -103,6 +107,7 @@ const useUserController = () => {
 
     return {
         onboard,
+        resetPassword,
         playedCourses,
         updateHomeClub,
         status,
